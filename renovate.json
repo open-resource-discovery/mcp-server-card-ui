@@ -15,6 +15,13 @@
   "prConcurrentLimit": 0,
   "packageRules": [
     {
+      "description": "Keep library Node types aligned with the supported Node 22 runtime",
+      "matchManagers": ["npm"],
+      "matchFileNames": ["package.json"],
+      "matchPackageNames": ["@types/node"],
+      "allowedVersions": "^22"
+    },
+    {
       "groupName": "Radix UI",
       "matchManagers": ["npm"],
       "matchPackageNames": ["/^@radix-ui\\//"]
