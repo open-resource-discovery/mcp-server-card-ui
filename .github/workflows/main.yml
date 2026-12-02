@@ -118,3 +118,15 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      - name: Check packed library on minimum Node
+        run: |
+          set -euo pipefail
+          consumer_dir="$(mktemp -d)"
+          trap 'rm -rf "$consumer_dir"' EXIT
+          npm pack --ignore-scripts --json --pack-destination "$consumer_dir" > "$consumer_dir/pack.json"
+          tarball="$(node -p "JSON.parse(require('node:fs').readFileSync(process.argv[1], 'utf8'))[0].filename" "$consumer_dir/pack.json")"
+          cd "$consumer_dir"
+          printf '%s\n' '{"name":"mcp-server-card-ui-consumer-check","version":"0.0.0","private":true,"type":"module"}' > package.json
+          npm install --ignore-scripts --engine-strict --strict-peer-deps --omit=dev "./$tarball"
+          node --input-type=module -e "for (const entry of ['', '/lite', '/viewer', '/editor', '/card-view']) await import('@open-resource-discovery/mcp-server-card-ui' + entry);"
