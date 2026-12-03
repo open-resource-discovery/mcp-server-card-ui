@@ -7,6 +7,42 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [unreleased]
 
+## [[0.2.5](https://github.com/open-resource-discovery/mcp-server-card-ui/releases/tag/v0.2.5)] - 2026-12-03
+
+### Changed
+
+- Updated UI, routing, build, linting, and testing dependencies, including
+  `@open-resource-discovery/ui-components` to `0.3.2`, Vite to `8.4.0`,
+  and Vitest to `5.1.2`.
+- Consolidated Renovate updates for DOMPurify, selector parsing, Joi, URI
+  handling, HTTP body parsing, redirects, and WebSockets. Retained TypeScript
+  `5.9.3` and Node 22 types for compatibility with the current linting tools
+  and the library's minimum supported Node version.
+- Require npm `11.20.0` or later for repository development and Node `26`
+  for the website. The published library supports Node `22.23.5` or later,
+  with CI unit tests covering Node `22`, `24`, and `26` and a packed-library
+  consumer check on the minimum supported version.
+- Run website asset preparation explicitly during start and build commands
+  so these steps work with lifecycle scripts disabled.
+
+### Security
+
+- Hardened dependency installation and CI trust in
+  [#222](https://github.com/open-resource-discovery/mcp-server-card-ui/pull/222):
+  disable install lifecycle scripts by default, enforce strict peer resolution,
+  require a two-day minimum package release age, and use committed lockfiles
+  in CI and Docker builds.
+- Pinned GitHub Actions and Docker images to immutable revisions, added
+  ownership for CI and dependency configuration, and restricted workflow
+  permissions and release jobs to their required scope.
+- Limit authenticated PR previews to branches in this repository while
+  retaining ordinary validation for external pull requests.
+- Refreshed dependency resolutions and security overrides, including a
+  Docusaurus-specific Tinypool fix, and removed obsolete overrides.
+- Applied `npm audit fix` to both dependency trees, updating `cross-spawn`
+  and Terser, and pinned a patched WebSocket driver for SockJS to resolve
+  the remaining website audit findings.
+
 ## [[0.2.4](https://github.com/open-resource-discovery/mcp-server-card-ui/releases/tag/v0.2.4)] - 2026-10-27
 
 ### Fixed
