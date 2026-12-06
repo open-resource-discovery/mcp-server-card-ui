@@ -55,7 +55,7 @@
     "fast-uri": "4.2.4",
     "body-parser": "2.4.0",
     "sockjs": {
-      "websocket-driver": "0.8.2"
+      "websocket-driver": "0.8.3"
     }
   },
   "packageManager": "npm@11.20.0",
