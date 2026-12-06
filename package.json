@@ -176,7 +176,7 @@
     "vite": "8.4.1",
     "vitest": "5.1.2"
   },
-  "packageManager": "npm@11.20.0",
+  "packageManager": "npm@11.21.3",
   "devEngines": {
     "packageManager": {
       "name": "npm",

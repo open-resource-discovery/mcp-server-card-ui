@@ -58,7 +58,7 @@
       "websocket-driver": "0.8.2"
     }
   },
-  "packageManager": "npm@11.20.0",
+  "packageManager": "npm@11.21.3",
   "devEngines": {
     "packageManager": {
       "name": "npm",
