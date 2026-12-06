@@ -41,7 +41,7 @@
     "node": ">=26"
   },
   "overrides": {
-    "serialize-javascript": "7.1.4",
+    "serialize-javascript": "7.1.5",
     "ws": "8.23.1",
     "uuid": "14.0.3",
     "http-proxy-middleware": "2.0.12",
