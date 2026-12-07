@@ -20,9 +20,9 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           package-manager-cache: false
-          node-version: "26"
+          node-version-file: ".nvmrc"
       - name: Install pinned npm for dependency policy
-        run: npm install --global --ignore-scripts npm@11.20.0 --registry=https://registry.npmjs.org/
+        run: npm install --global --ignore-scripts npm@12.2.3 --registry=https://registry.npmjs.org/
 
       - name: Install NPM dependencies
         run: npm ci --ignore-scripts
@@ -34,12 +34,17 @@ jobs:
         run: npm run prettier:ci
 
   unit-test-matrix:
-    name: Unit Tests (Node ${{ matrix.node-version }})
+    name: Unit Tests (Node ${{ matrix.name }})
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        node-version: ["22.23.5", "24", "26"]
+        include:
+          - name: "22.23.5"
+            node-version: "22.23.5"
+          - name: "24"
+            node-version: "24"
+          - name: development
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -48,8 +53,9 @@ jobs:
         with:
           package-manager-cache: false
           node-version: ${{ matrix.node-version }}
+          node-version-file: ".nvmrc"
       - name: Install pinned npm for dependency policy
-        run: npm install --global --ignore-scripts npm@11.20.0 --registry=https://registry.npmjs.org/
+        run: npm install --global --ignore-scripts npm@12.2.3 --registry=https://registry.npmjs.org/
 
       - name: Install NPM dependencies
         run: npm ci --ignore-scripts
@@ -70,9 +76,9 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           package-manager-cache: false
-          node-version: "26"
+          node-version-file: ".nvmrc"
       - name: Install pinned npm for dependency policy
-        run: npm install --global --ignore-scripts npm@11.20.0 --registry=https://registry.npmjs.org/
+        run: npm install --global --ignore-scripts npm@12.2.3 --registry=https://registry.npmjs.org/
 
       - name: Install dependencies
         run: npm ci --ignore-scripts
@@ -111,7 +117,7 @@ jobs:
           package-manager-cache: false
           node-version: "22.23.5"
       - name: Install pinned npm for dependency policy
-        run: npm install --global --ignore-scripts npm@11.20.0 --registry=https://registry.npmjs.org/
+        run: npm install --global --ignore-scripts npm@12.2.3 --registry=https://registry.npmjs.org/
 
       - name: Install NPM dependencies
         run: npm ci --ignore-scripts
@@ -119,14 +125,15 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Check packed library on minimum Node
+      - name: Check packed library on minimum Node and npm
         run: |
           set -euo pipefail
           consumer_dir="$(mktemp -d)"
           trap 'rm -rf "$consumer_dir"' EXIT
           npm pack --ignore-scripts --json --pack-destination "$consumer_dir" > "$consumer_dir/pack.json"
-          tarball="$(node -p "JSON.parse(require('node:fs').readFileSync(process.argv[1], 'utf8'))[0].filename" "$consumer_dir/pack.json")"
+          tarball="$(node -p "Object.values(JSON.parse(require('node:fs').readFileSync(process.argv[1], 'utf8')))[0].filename" "$consumer_dir/pack.json")"
           cd "$consumer_dir"
           printf '%s\n' '{"name":"mcp-server-card-ui-consumer-check","version":"0.0.0","private":true,"type":"module"}' > package.json
+          npm install --global --ignore-scripts npm@10.9.9 --registry=https://registry.npmjs.org/
           npm install --ignore-scripts --engine-strict --strict-peer-deps --omit=dev "./$tarball"
           node --input-type=module -e "for (const entry of ['', '/lite', '/viewer', '/editor', '/card-view']) await import('@open-resource-discovery/mcp-server-card-ui' + entry);"
