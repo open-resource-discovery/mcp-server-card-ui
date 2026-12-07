@@ -180,7 +180,7 @@
   "devEngines": {
     "packageManager": {
       "name": "npm",
-      "version": ">=12.2.3",
+      "version": ">=11.20.0",
       "onFail": "error"
     }
   },
