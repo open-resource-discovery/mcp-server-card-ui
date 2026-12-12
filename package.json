@@ -148,7 +148,7 @@
   },
   "overrides": {
     "dompurify": "3.5.1",
-    "minimatch": "11.0.10",
+    "minimatch": "11.0.12",
     "postcss-selector-parser": "7.2.1"
   },
   "devDependencies": {
