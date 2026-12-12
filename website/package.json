@@ -42,7 +42,7 @@
   },
   "overrides": {
     "serialize-javascript": "7.1.5",
-    "ws": "8.23.1",
+    "ws": "8.23.2",
     "uuid": "14.0.3",
     "http-proxy-middleware": "2.0.12",
     "dompurify": "3.5.1",
